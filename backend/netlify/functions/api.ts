@@ -55,7 +55,7 @@ const toEvent = async (req: Request): Promise<HandlerEvent> => {
     httpMethod: req.method,
     headers,
     multiValueHeaders: Object.fromEntries(
-      Object.entries(headers).map(([key, value]) => [key, value ? [value] : undefined]),
+      Object.entries(headers).map(([key, value]) => [key, [value]]),
     ),
     queryStringParameters,
     multiValueQueryStringParameters,
